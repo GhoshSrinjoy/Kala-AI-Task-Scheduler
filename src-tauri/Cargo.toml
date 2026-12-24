@@ -1,0 +1,67 @@
+[package]
+name = "kala"
+version = "1.0.0"
+description = "A fast, minimal calendar for all your accounts"
+edition = "2021"
+default-run = "kala"
+
+[lib]
+name = "kala_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# `unstable` gates multi-webview, which the chat window needs to host a remote
+# site below a local header. Cargo.lock pins the version, so it can't shift.
+tauri = { version = "2", features = ["unstable"] }
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-log = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+
+rusqlite = { version = "0.41", features = ["bundled"] }
+# rustls keeps Linux bundles free of an OpenSSL dependency. Both root sets are
+# enabled so self-hosted CalDAV behind a private CA still verifies.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "json", "gzip", "http2"] }
+tokio = { version = "1", features = ["rt", "net", "io-util", "time", "sync", "macros"] }
+futures = "0.3"
+url = "2"
+
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+iana-time-zone = "0.1"
+rrule = "0.14"
+roxmltree = "0.20"
+uuid = { version = "1", features = ["v4"] }
+
+base64 = "0.22"
+sha2 = "0.10"
+getrandom = "0.3"
+chacha20poly1305 = "0.10"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust", "vendored"] }
+# The same version Tauri uses; needed to lay out the chat window's webviews.
+gtk = "0.18"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# Left at the default `unwind`: a panic in one background sync task must not
+# take the whole app down with it.

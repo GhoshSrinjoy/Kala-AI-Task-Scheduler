@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "chat-shell",
+  "description": "The local header of the chat window. Scoped to this one webview so the remote sites beside it get nothing.",
+  "webviews": ["chat-shell"],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-start-dragging",
+    "allow-chat-state",
+    "allow-chat-select",
+    "allow-chat-set-collapsed",
+    "allow-chat-close",
+    "allow-chat-open-external",
+    "allow-chat-share-agenda"
+  ]
+}
