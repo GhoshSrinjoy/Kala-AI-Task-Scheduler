@@ -81,15 +81,14 @@ You also get day, week, month and list views, search, light and dark mode, and k
 
 ## Install
 
-1. Open the [latest successful builds](https://github.com/GhoshSrinjoy/Kala-AI-Task-Scheduler/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess) and click the one at the top.
-2. Under **Artifacts**, download the file for your system. You need to be signed in to GitHub, and builds are deleted after 90 days.
-3. Unzip it and run the installer inside.
+Download the file for your system from the [latest release](https://github.com/GhoshSrinjoy/Kala-AI-Task-Scheduler/releases/latest), then open it.
 
-| System | Download | The first time you run it |
+| System | File | The first time you run it |
 | --- | --- | --- |
-| Windows 10 or 11 (x64) | `kala-Windows`<br>4 MB `.exe` | Windows may warn about an unknown publisher. Choose **More info → Run anyway**. |
-| macOS 11 or newer | `kala-macOS`<br>10 MB `.dmg` for Apple silicon and Intel | macOS blocks the app because it isn't notarized. Try to open it once, then go to **System Settings → Privacy & Security → Open Anyway**. |
-| Linux (x64) | `kala-Linux`<br>6 MB `.deb`, or 84 MB `.AppImage` with its own web engine | Saving accounts needs a keychain service such as GNOME Keyring. |
+| Windows 10 or 11 (x64) | `.exe`<br>4 MB | Windows may warn about an unknown publisher. Choose **More info → Run anyway**. |
+| macOS 11 or newer | `.dmg`<br>10 MB, for Apple silicon and Intel | macOS blocks the app because it isn't notarized. Try to open it once, then go to **System Settings → Privacy & Security → Open Anyway**. |
+| Ubuntu 22.04+ or Debian 12+ (x64) | `.deb`<br>6 MB | Saving accounts needs a keychain service such as GNOME Keyring. |
+| Other recent Linux systems (x64) | `.AppImage`<br>84 MB, with its own web engine | Run `chmod +x` on the file before you open it. Saving accounts needs a keychain service such as GNOME Keyring. |
 
 ## Connect your accounts
 
