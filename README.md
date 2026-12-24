@@ -1,54 +1,128 @@
+<div align="center">
+
+<img src="docs/icon.png" width="112" alt="Kala icon: a calendar page with the letter K">
+
 # Kala
+
+**All your calendars in one fast, private desktop app**
 
 *"My calendar just recommended a meeting with myself. Finally, someone gets me."*
 
-A fast, minimal desktop calendar for Windows, macOS and Linux. It brings all your accounts into one place and keeps ChatGPT and Claude a keystroke away.
+[![Build status](https://img.shields.io/github/actions/workflow/status/GhoshSrinjoy/Kala-AI-Task-Scheduler/build.yml?branch=main&style=flat-square&label=build&logo=githubactions&logoColor=white)](https://github.com/GhoshSrinjoy/Kala-AI-Task-Scheduler/actions/workflows/build.yml)
+[![Version](https://img.shields.io/github/package-json/v/GhoshSrinjoy/Kala-AI-Task-Scheduler?style=flat-square&label=version&color=e8362e)](package.json)
+[![Last commit](https://img.shields.io/github/last-commit/GhoshSrinjoy/Kala-AI-Task-Scheduler?style=flat-square)](https://github.com/GhoshSrinjoy/Kala-AI-Task-Scheduler/commits/main)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Platforms: Windows, macOS and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-6e6e73?style=flat-square)](#install)
 
-- **All your calendars together:** any number of Google accounts, Microsoft 365 / Outlook / Azure AD, IONOS, iCloud, and anything else that speaks CalDAV.
-- **Two-way:** add, edit, drag and delete events, and the change goes back to the account it belongs to.
-- **Works offline:** events are cached locally, so the app opens instantly and stays useful without a connection.
-- **Chat beside your calendar:** a small floating window with the real ChatGPT and Claude sites. Sign in on the site itself, with no API key. One click adds your agenda to the message.
+![Tauri 2](https://img.shields.io/badge/Tauri_2-14808C?style=flat-square&logo=tauri&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-B7410E?style=flat-square&logo=rust&logoColor=white)
+![Svelte 5](https://img.shields.io/badge/Svelte_5-FF3E00?style=flat-square&logo=svelte&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 
-Day, week, month and list views, search, dark mode, join-meeting buttons, and a very small download.
+[**Install**](#install) · [Connect your accounts](#connect-your-accounts) · [Chat](#chat) · [Shortcuts](#shortcuts) · [Privacy](#privacy-and-security) · [Build from source](#build-from-source)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/week-dark.png">
+  <img src="docs/screenshots/week-light.png" width="900" alt="Kala's week view, with color-coded events from four accounts and a sidebar listing every calendar">
+</picture>
+
+</div>
+
+## Features
+
+- 📅 **Every calendar together.** Google (as many accounts as you like), Microsoft 365 and Outlook, iCloud, IONOS, and anything else that speaks CalDAV.
+- 🔄 **Two-way sync.** Add, edit, drag or delete an event, and the change goes back to the account it belongs to.
+- ⚡ **Small and quick.** The Windows installer is 4 MB. Events are saved on your computer, so your schedule is there as soon as the app opens, even offline.
+- 🎥 **One-click joining.** Zoom, Teams, Google Meet and Webex links in an invite become a **Join meeting** button.
+- 💬 **Chat beside your calendar.** A floating window for your AI chats, with a button that adds your next 7 days to the message.
+- 🔒 **Private.** There is no Kala server, and the app doesn't track you. Your sign-ins are encrypted with a key kept in your system keychain.
+
+You also get day, week, month and list views, search, light and dark mode, and keyboard shortcuts.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/month-dark.png">
+        <img src="docs/screenshots/month-light.png" alt="Month view, with multi-day events drawn as bars across the days they cover">
+      </picture>
+      <br><b>Month view</b>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/event-dark.png">
+        <img src="docs/screenshots/event-light.png" alt="An event's details, with a Join meeting button, location, guest replies and notes">
+      </picture>
+      <br><b>Event details</b>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/accounts-dark.png">
+        <img src="docs/screenshots/accounts-light.png" alt="The accounts screen, with three connected accounts and buttons to add more">
+      </picture>
+      <br><b>Accounts</b>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/list-light.png">
+        <img src="docs/screenshots/list-dark.png" alt="List view in the opposite color theme, showing the coming days as an agenda">
+      </picture>
+      <br><b>List view, in light or dark to match your system</b>
+    </td>
+  </tr>
+</table>
+
+<div align="center"><sub>The accounts and events shown are made up.</sub></div>
 
 ## Install
 
-Download the installer for your system from the [Actions](../../actions) artifacts or Releases page:
+1. Open the [latest successful builds](https://github.com/GhoshSrinjoy/Kala-AI-Task-Scheduler/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess) and click the one at the top.
+2. Under **Artifacts**, download the file for your system. You need to be signed in to GitHub, and builds are deleted after 90 days.
+3. Unzip it and run the installer inside.
 
-| System | File | First launch |
+| System | Download | The first time you run it |
 | --- | --- | --- |
-| Windows 10/11 | `Kala_<version>_x64-setup.exe` | SmartScreen may warn about an unknown publisher: **More info → Run anyway** |
-| macOS 11+ | `Kala_<version>_universal.dmg` | The build isn't notarized: try to open it once, then **System Settings → Privacy & Security → Open Anyway** |
-| Linux | `.deb` (about 6 MB) or `.AppImage` (about 100 MB, bundles its own web engine) | Needs a Secret Service keychain such as GNOME Keyring to store accounts |
+| Windows 10 or 11 (x64) | `kala-Windows`<br>4 MB `.exe` | Windows may warn about an unknown publisher. Choose **More info → Run anyway**. |
+| macOS 11 or newer | `kala-macOS`<br>10 MB `.dmg` for Apple silicon and Intel | macOS blocks the app because it isn't notarized. Try to open it once, then go to **System Settings → Privacy & Security → Open Anyway**. |
+| Linux (x64) | `kala-Linux`<br>6 MB `.deb`, or 84 MB `.AppImage` with its own web engine | Saving accounts needs a keychain service such as GNOME Keyring. |
 
-## Connecting accounts
+## Connect your accounts
 
-Open the gear at the bottom of the sidebar.
+Kala starts with a calendar that lives only on your computer, so you can use it without signing in to anything. To add an account, click the gear at the bottom of the sidebar.
 
-| Account | How it signs in | What you need |
+| Account | How you sign in | What you need first |
 | --- | --- | --- |
-| Google (add several) | Your browser | A Google client ID, below |
-| Microsoft / Azure AD | Your browser | A Microsoft client ID, below |
-| IONOS Mail Business | Email and password | Pick your region |
-| iCloud | Email and [app-specific password](https://account.apple.com) | |
-| Other CalDAV | Server, username, password | Nextcloud, Fastmail, Zoho, Yahoo and others |
+| Google | In your browser | A [client ID](#client-ids-for-google-and-microsoft) |
+| Microsoft 365, Outlook, Azure AD | In your browser | A [client ID](#client-ids-for-google-and-microsoft) |
+| iCloud | Email and app-specific password | An app-specific password from [account.apple.com](https://account.apple.com), under Sign-In and Security |
+| IONOS Mail Business | Email and password | Nothing, just pick your region |
+| Nextcloud, Fastmail, Zoho, Yahoo and other CalDAV | Server address, username and password | Your provider's CalDAV address |
 
-If IONOS doesn't list your calendars automatically, use **Other CalDAV** with the calendar's own address from **Properties** in IONOS webmail.
+If your IONOS calendars don't show up, add them as **Other CalDAV** with the calendar's own address, found under **Properties** in IONOS webmail.
 
 ### Client IDs for Google and Microsoft
 
-Both companies require every app to be registered. This takes a few minutes and is done once. If you build Kala for other people, set these at build time and they never see this step (see [Building](#building)).
+Both companies only let registered apps connect, so you register your copy of Kala once. It takes a few minutes.
 
-#### Google
+<details>
+<summary><b>Google, step by step</b></summary>
 
 1. In [Google Cloud Console](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com), create a project and enable the Google Calendar API.
-2. Configure the OAuth consent screen. Add the scopes `calendar.events` and `calendar.calendarlist.readonly`, and add your address as a test user.
-3. Create credentials → OAuth client ID → **Desktop app**.
+2. Set up the OAuth consent screen. Add the scopes `calendar.events` and `calendar.calendarlist.readonly`, and add your own address as a test user.
+3. Under Credentials, create an OAuth client ID of type **Desktop app**.
 4. Paste the client ID and secret into Kala.
 
-While the consent screen is in **Testing**, Google expires sign-ins after 7 days and limits you to 100 test users. For lasting access, publish the app. Google shows an "unverified app" warning until it has been through their verification, which is required before offering it to the public.
+While the consent screen is set to **Testing**, Google signs you out every 7 days and allows up to 100 test users. To stay signed in, publish the app. Google then shows an "unverified app" warning until it has reviewed the app, which it requires before you offer it to the public.
 
-#### Microsoft
+</details>
+
+<details>
+<summary><b>Microsoft, step by step</b></summary>
 
 1. In the [Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade), add a new app registration.
 2. Choose **Accounts in any organizational directory and personal Microsoft accounts**.
@@ -56,92 +130,143 @@ While the consent screen is in **Testing**, Google expires sign-ins after 7 days
 4. Under API permissions, add the delegated Microsoft Graph permissions `Calendars.ReadWrite`, `User.Read` and `offline_access`.
 5. Paste the Application (client) ID into Kala.
 
-Some organizations require an administrator to approve third-party apps before work accounts can connect.
+Some organizations need an administrator to approve the app before work accounts can connect.
+
+</details>
+
+Sharing Kala with other people? [Build the client IDs in](#ship-it-with-client-ids-built-in) and they never see this step.
 
 ## Chat
 
-Press **Ctrl/Cmd+J** or the chat icon. The window floats above other apps and collapses to a small pill. Switch between ChatGPT and Claude at the top, and click the active tab to return to that site's home page.
+Press <kbd>Ctrl</kbd>+<kbd>J</kbd> (<kbd>Cmd</kbd>+<kbd>J</kbd> on macOS) or click the chat icon. A small window opens and stays on top of your other apps. It shows the real ChatGPT or Claude website, so you sign in with your own account and don't need an API key. Switch between the two at the top, or collapse the window to a small bar.
 
-- **Signing in:** you use the real sites, under your own subscription and their terms. The session is remembered.
-- **"Continue with Google" may be refused** inside the window, because Google blocks sign-in from embedded browsers. Use your email address on the site instead, or the open-in-browser button to use the site in your normal browser.
-- **The calendar button** puts your next 7 days into the message box, and on the clipboard in case a site redesign stops it landing there. It never presses send. Only times, titles and locations are included, never notes or guest lists.
-
-Chat isn't connected to the calendar otherwise: Kala doesn't read your conversations, and the sites can't read your calendar.
+- **Share your schedule.** The calendar button puts your next 7 days into the message box and on your clipboard. It never presses send. It includes times, titles and locations, but never notes or guest lists.
+- **If "Continue with Google" is refused,** that's Google blocking sign-in from windows inside other apps. Sign in with your email address instead, or click the open-in-browser button.
+- **Apart from that button, chat and calendar are separate.** Kala doesn't read your conversations, and the chat sites can't read your calendar.
 
 ## Shortcuts
 
 | Key | Action | Key | Action |
 | --- | --- | --- | --- |
-| `D` `W` `M` `L` | Day, week, month, list | `T` | Today |
-| `←` `→` | Previous, next | `N` | New event |
-| `Ctrl/Cmd+F` | Search | `Ctrl/Cmd+J` | Chat |
-| `Ctrl/Cmd+R` | Sync now | `Esc` | Close |
+| <kbd>D</kbd> <kbd>W</kbd> <kbd>M</kbd> <kbd>L</kbd> | Day, week, month, list | <kbd>T</kbd> | Today |
+| <kbd>←</kbd> <kbd>→</kbd> | Previous, next | <kbd>N</kbd> | New event |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>F</kbd> | Search | <kbd>Ctrl/Cmd</kbd>+<kbd>J</kbd> | Open or close chat |
+| <kbd>Ctrl/Cmd</kbd>+<kbd>R</kbd> | Sync now | <kbd>Esc</kbd> | Close |
 
-In week and day view, drag on empty space to create an event, drag an event to move it, and drag its bottom edge to resize it. Double-click a day in month view to add an event. Right-click a calendar in the sidebar to change its color.
+With the mouse:
+
+- **Day and week view:** drag across empty space to create an event, drag an event to move it, or drag its bottom edge to change its length. Double-click the all-day row for an all-day event.
+- **Month view:** double-click a day to add an event.
+- **Sidebar:** right-click a calendar to change its color.
 
 ## Good to know
 
-- **Sync:** every 5 minutes while open, when you return to the app, and after any change. It covers 6 months back and 18 months ahead.
-- **Repeating events:** edits and deletes apply to that one occurrence. Change a whole series, or create a new repeating event, in the provider's own calendar for now.
-- **Guests:** editing or deleting a meeting that has guests notifies them, as it would in the provider's own calendar. Guest lists are read-only in Kala.
+- **Sync** runs every 5 minutes while Kala is open, when you come back to the app, and after every change you make. It covers the last 6 months and the next 18.
+- **Offline,** you can still see your schedule. Changing events in an online account needs a connection.
+- **Repeating events:** editing or deleting one changes only that occurrence. To change a whole series or create a new one, use your provider's own calendar for now.
+- **Guests** are notified when you edit or delete a meeting, just as they would be from your provider's own calendar. You can see guest lists in Kala but not change them.
 
 ## Privacy and security
 
-Everything stays on your computer; there is no Kala server.
+Kala talks directly to your calendar providers. There is no Kala server in between.
 
-- **Credentials** are encrypted with a key held in your system keychain (Windows Credential Manager, macOS Keychain, or Secret Service on Linux). Google and Microsoft passwords never reach the app.
-- **Cached events** are stored unencrypted in a local database, so full-disk encryption is worth having on a shared machine.
-- **Chat sites are walled off.** They run as remote content with no access to the app's commands, and this is enforced twice: by Tauri's capability system (see [`src-tauri/capabilities/`](src-tauri/capabilities)) and again in the command handler.
-- **Invite contents are treated as untrusted**, since anyone can send you an invite. Text is displayed as plain text, HTML is stripped, and only `http` and `https` links can be opened.
-- **CalDAV passwords** are only sent over HTTPS, and not across a redirect to a different site.
+```mermaid
+flowchart LR
+    subgraph computer ["Your computer"]
+        events[("Saved events")] <--> app(["Kala"])
+        keychain["System keychain"] <--> app
+    end
+    app <--> google["Google"]
+    app <--> microsoft["Microsoft"]
+    app <--> caldav["iCloud, IONOS and<br>other CalDAV"]
+    style computer fill:none,stroke:#8b949e
+```
 
-Data lives in your system's app-data folder under `com.ghoshsrinjoy.kala`, along with a small log file.
+- **Sign-ins are encrypted** with a key held in your system keychain (Windows Credential Manager, macOS Keychain, or Secret Service on Linux). Google and Microsoft passwords never reach the app.
+- **Saved events are not encrypted.** They sit in a local database, so use full-disk encryption if you share your computer.
+- **Chat sites are walled off.** They have no access to the app's commands. [Tauri's permission system](src-tauri/capabilities) blocks them, and the app checks again before running any command.
+- **Invites are treated as untrusted,** because anyone can send you one. Kala shows them as plain text and only opens `http` and `https` links.
+- **CalDAV passwords are only sent over HTTPS,** and never to a different site if the server redirects. The one exception is a server running on your own computer, which can use plain HTTP.
 
-## Building
+<details>
+<summary><b>Where your data is stored</b></summary>
 
-You need [Node.js](https://nodejs.org) 22.12 or newer, [Rust](https://rustup.rs), and your platform's [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). On Linux, also install `libdbus-1-dev`.
+| System | Folder |
+| --- | --- |
+| Windows | `%APPDATA%\com.ghoshsrinjoy.kala` |
+| macOS | `~/Library/Application Support/com.ghoshsrinjoy.kala` |
+| Linux | `~/.local/share/com.ghoshsrinjoy.kala` |
+
+Kala also keeps a small log file in your system's usual place for app logs.
+
+</details>
+
+## Build from source
+
+You need [Node.js](https://nodejs.org) 22.12 or newer, [Rust](https://rustup.rs), and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your system.
 
 ```bash
+git clone https://github.com/GhoshSrinjoy/Kala-AI-Task-Scheduler.git
+cd Kala-AI-Task-Scheduler
 npm install
 npm run tauri dev      # run with live reload
-npm run tauri build    # produce installers
+npm run tauri build    # create installers
 ```
 
-To ship with client IDs built in, set any of `KALA_GOOGLE_CLIENT_ID`, `KALA_GOOGLE_CLIENT_SECRET` and `KALA_MICROSOFT_CLIENT_ID` before building. Google treats desktop client secrets as not actually secret, so this is expected practice. [`.github/workflows/build.yml`](.github/workflows/build.yml) builds all three platforms and reads them from repository secrets of the same names.
-
-For signed, trusted installers you need your own Apple Developer ID and Windows code-signing certificate.
-
-### Tests
+On Debian or Ubuntu, install these packages first:
 
 ```bash
-npm run check                      # type-check the frontend
-cd src-tauri && cargo test --lib   # backend, including HTTP behaviour against a local socket
+sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libdbus-1-dev patchelf pkg-config
 ```
 
-The CalDAV client also has tests against a real server, ignored by default because they modify its calendar. With [Radicale](https://radicale.org) running, using `htpasswd` auth and a calendar created for the user:
+### Ship it with client IDs built in
+
+Set any of `KALA_GOOGLE_CLIENT_ID`, `KALA_GOOGLE_CLIENT_SECRET` and `KALA_MICROSOFT_CLIENT_ID` before building. The [build workflow](.github/workflows/build.yml) reads repository secrets with the same names. Google doesn't treat a desktop app's client secret as confidential, so building it in is expected.
+
+For installers that open without a warning, you need your own Apple Developer ID and Windows code-signing certificate.
+
+### Run the tests
+
+```bash
+npm run check                      # type-check the interface
+cd src-tauri && cargo test --lib   # test the backend
+```
+
+<details>
+<summary><b>Test against a real CalDAV server</b></summary>
+
+These tests change the server's calendar, so they are off by default. Run [Radicale](https://radicale.org) with `htpasswd` sign-in, create a calendar for the test user, and then, from `src-tauri`:
 
 ```bash
 KALA_TEST_CALDAV_URL=http://127.0.0.1:5232/ KALA_TEST_CALDAV_USER=tester KALA_TEST_CALDAV_PASS=secret \
   cargo test --test caldav_live -- --ignored --test-threads=1
 ```
 
-### How it's put together
+</details>
 
-Tauri 2 with Rust on the backend and Svelte on the front, using the system's own web engine rather than bundling a browser.
+### Project layout
+
+Kala uses Tauri 2, with Rust for the backend and Svelte for the interface. It runs on the web engine already in your system instead of bundling a browser, which keeps it small.
 
 ```text
-src/                     Svelte interface
+src/                     Interface
+  App.svelte             Calendar window
   ChatShell.svelte       Header of the chat window
-src-tauri/src/
-  sync.rs                Background sync; one account's failure stays its own
+  components/            Views, event editor, accounts
+src-tauri/src/           Backend
+  sync.rs                Background sync, with each account kept independent
   providers/             Google, Microsoft Graph and CalDAV clients
-  ical.rs                iCalendar parsing, recurrence, and non-destructive edits
-  oauth.rs               Browser sign-in with PKCE and a loopback listener
+  ical.rs                iCalendar parsing, repeating events and safe edits
+  oauth.rs               Browser sign-in
   vault.rs               Credential encryption
-  chat.rs                The floating chat window
-  db.rs                  SQLite cache
+  chat.rs                Floating chat window
+  db.rs                  Saved events (SQLite)
 ```
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. [Open an issue](https://github.com/GhoshSrinjoy/Kala-AI-Task-Scheduler/issues) to start, and [run the tests](#run-the-tests) before sending a pull request.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE) © Srinjoy Ghosh
