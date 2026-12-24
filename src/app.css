@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --bg-sidebar: #f3f3f5;
+  --bg-elevated: #ffffff;
+  --bg-field: rgba(0, 0, 0, 0.045);
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-active: rgba(0, 0, 0, 0.09);
+  --bg-segment: rgba(0, 0, 0, 0.06);
+  --bg-segment-on: #ffffff;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.14);
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #a1a1a6;
+  --accent: #007aff;
+  --on-accent: #ffffff;
+  --today: #ff3b30;
+  --danger: #ff3b30;
+  --shadow-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 14px 44px rgba(0, 0, 0, 0.2);
+  --shadow-segment: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.12);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, Cantarell,
+    "Noto Sans", system-ui, sans-serif;
+  font: 13px/1.4 var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e20;
+    --bg-sidebar: #28282b;
+    --bg-elevated: #2c2c2f;
+    --bg-field: rgba(255, 255, 255, 0.07);
+    --bg-hover: rgba(255, 255, 255, 0.07);
+    --bg-active: rgba(255, 255, 255, 0.13);
+    --bg-segment: rgba(255, 255, 255, 0.08);
+    --bg-segment-on: rgba(255, 255, 255, 0.2);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #f5f5f7;
+    --text-2: #a1a1a6;
+    --text-3: #6e6e73;
+    --accent: #0a84ff;
+    --today: #ff453a;
+    --danger: #ff453a;
+    --shadow-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 14px 44px rgba(0, 0, 0, 0.55);
+    --shadow-segment: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input,
+select,
+textarea {
+  background: var(--bg-field);
+  border: 0;
+  border-radius: 6px;
+  padding: 5px 8px;
+  outline: none;
+  min-width: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--text-3);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-2);
+  flex: none;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.icon-button:active:not(:disabled) {
+  background: var(--bg-active);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+}
+
+.push-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--bg-segment);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.push-button:hover:not(:disabled) {
+  background: var(--bg-active);
+}
+
+.push-button:disabled {
+  opacity: 0.5;
+}
+
+.push-button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.push-button.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.push-button.danger {
+  color: var(--danger);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  gap: 1px;
+  border-radius: 7px;
+  background: var(--bg-segment);
+}
+
+.segmented button {
+  height: 22px;
+  padding: 0 11px;
+  border-radius: 5px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.segmented button:hover:not(.on) {
+  color: var(--text);
+}
+
+.segmented button.on {
+  background: var(--bg-segment-on);
+  box-shadow: var(--shadow-segment);
+  color: var(--text);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  border-top-color: var(--text-2);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .spinner {
+    animation-duration: 2s !important;
+  }
+}
+
+/* Shared by every view that draws an event. Mixed against the page rather than
+   transparency, so grid lines don't show through and overlaps stay legible. */
+.event-tint {
+  --tint: color-mix(in srgb, var(--c) 18%, var(--bg));
+  --tint-strong: color-mix(in srgb, var(--c) 30%, var(--bg));
+  --tint-text: color-mix(in srgb, var(--c) 62%, var(--text));
+}
