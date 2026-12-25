@@ -269,3 +269,5 @@ Bug reports, ideas and pull requests are welcome. [Open an issue](https://github
 ## License
 
 [MIT](LICENSE) © Srinjoy Ghosh
+
+[See how Kala works, step by step](https://ghoshsrinjoy.github.io/projects/kala/). More of my work: [projects](https://ghoshsrinjoy.github.io/projects/) and [machine learning playgrounds](https://ghoshsrinjoy.github.io/spaces/) that run in your browser.
